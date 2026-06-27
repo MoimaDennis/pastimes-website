@@ -1,0 +1,1008 @@
+/* ============================================================
+   Pastimes — style.css
+   Samsung-style: full-bleed hero, nav ON TOP, text bottom-left
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ---- RESET ---- */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f5f4f0;
+    color: #111;
+}
+a { text-decoration: none; color: inherit; }
+
+/* ============================================================
+   NAVIGATION
+   Sits ON TOP of the hero using position:absolute (Samsung style)
+   Becomes sticky white bar after hero is scrolled past
+   ============================================================ */
+.site-nav {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 52px;
+    background: rgba(255, 255, 255, 0.93);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    transition: box-shadow 0.3s;
+}
+
+/* When JS adds .fixed class after scrolling past hero */
+.site-nav.fixed {
+    position: fixed;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+}
+
+/* Logo */
+.nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* Centre links */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 0;
+    align-items: center;
+}
+.nav-links li a {
+    display: block;
+    padding: 0 16px;
+    height: 60px;
+    line-height: 60px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #222;
+    letter-spacing: 0.2px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s, color 0.2s;
+    white-space: nowrap;
+}
+.nav-links li a:hover {
+    color: #000;
+    border-bottom-color: #111;
+}
+
+/* Right icons */
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+.icon-btn {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s;
+}
+.icon-btn:hover { background: rgba(0,0,0,0.06); }
+.icon-btn svg {
+    width: 20px; height: 20px;
+    stroke: #111; fill: none;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ============================================================
+   HERO BANNER — Samsung style
+   Full-bleed · nav floats over it · text bottom-left · 2 buttons
+   ============================================================ */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 90vh;
+    min-height: 520px;
+    overflow: hidden;
+    background: #1c1c1c; /* dark fallback */
+}
+
+/*
+  YOUR HERO IMAGE:
+  Replace  url('images/hero.jpg')  with your own clothing photo.
+  Best size: 1920 × 1080 px or wider. Use a dramatic shot.
+*/
+.hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    /* If using a CSS background instead of <img>: */
+    background-image: url('images/hero.jpg');
+    background-size: cover;
+    background-position: right center;
+}
+
+/*
+  Left-side gradient overlay — makes white text readable
+  Same technique Samsung uses on their hero banners
+*/
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.72) 0%,
+        rgba(0, 0, 0, 0.35) 50%,
+        rgba(0, 0, 0, 0.05) 100%
+    );
+    pointer-events: none;
+}
+
+/* Text block — pinned bottom-left like Samsung */
+.hero-content {
+    position: absolute;
+    bottom: 90px;
+    left: 56px;
+    z-index: 10;
+    color: #fff;
+    max-width: 550px;
+}
+
+.hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 12px;
+    font-weight: 400;
+}
+
+.hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5.5vw, 4.4rem);
+    font-weight: 700;
+    line-height: 1.05;
+    margin-bottom: 16px;
+    color: #fff;
+}
+
+.hero-sub {
+    font-size: 1rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 36px;
+    line-height: 1.7;
+    letter-spacing: 0.2px;
+}
+
+/* Two Samsung-style pill buttons */
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* Outline pill (like Samsung "Learn more") */
+.btn-ghost {
+    display: inline-block;
+    padding: 12px 30px;
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    color: #fff;
+    border-radius: 40px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    transition: background 0.2s, color 0.2s;
+}
+.btn-ghost:hover {
+    background: #fff;
+    color: #111;
+}
+
+/* Solid white pill (like Samsung "Buy now") */
+.btn-solid {
+    display: inline-block;
+    padding: 12px 30px;
+    background: #fff;
+    color: #111;
+    border: 1.5px solid #fff;
+    border-radius: 40px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.btn-solid:hover {
+    background: transparent;
+    color: #fff;
+}
+
+/* Animated scroll indicator line */
+.scroll-hint {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+.scroll-line {
+    width: 1px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.35);
+    animation: pulse 2s ease-in-out infinite;
+    transform-origin: top;
+}
+@keyframes pulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+}
+
+/* ============================================================
+   CATEGORY STRIP — just below the hero
+   ============================================================ */
+.cat-strip {
+    background: #fff;
+    border-bottom: 1px solid #e5e5e5;
+    display: flex;
+    padding: 0 52px;
+    overflow-x: auto;
+    gap: 0;
+}
+.cat-tab {
+    padding: 15px 20px;
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: #666;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: 'DM Sans', sans-serif;
+}
+.cat-tab:hover, .cat-tab.active {
+    color: #111;
+    border-bottom-color: #111;
+}
+
+/* ============================================================
+   PAGE SECTIONS
+   ============================================================ */
+.section {
+    padding: 64px 52px;
+}
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 36px;
+}
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #111;
+}
+.section-see-all {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #666;
+    border-bottom: 1px solid #aaa;
+    padding-bottom: 1px;
+    transition: color 0.2s;
+}
+.section-see-all:hover { color: #111; border-color: #111; }
+
+/* ============================================================
+   PRODUCT CARDS (homepage grid)
+   ============================================================ */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #eaeaea;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+}
+.product-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 44px rgba(0,0,0,0.10);
+}
+
+/* Image wrapper — fixed aspect ratio */
+.card-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #f0ede8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+.product-card:hover .card-img img {
+    transform: scale(1.06);
+}
+
+/* Card text */
+.card-body {
+    padding: 16px 18px 14px;
+}
+.card-brand {
+    font-size: 0.68rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 4px;
+}
+.card-name {
+    font-size: 0.93rem;
+    font-weight: 600;
+    color: #111;
+    margin-bottom: 5px;
+    line-height: 1.3;
+}
+.card-meta {
+    font-size: 0.78rem;
+    color: #bbb;
+    margin-bottom: 12px;
+}
+.card-price {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #111;
+}
+
+/* Add to cart button inside card */
+.card-footer {
+    padding: 0 18px 18px;
+}
+.btn-cart {
+    width: 100%;
+    padding: 10px;
+    background: #111;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: background 0.2s;
+}
+.btn-cart:hover { background: #333; }
+.btn-cart svg {
+    width: 15px; height: 15px;
+    stroke: #fff; fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   SELL PRICE POPUP (appears when Add to Cart is clicked)
+   ============================================================ */
+.popup-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.52);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+}
+.popup-overlay.show {
+    display: flex;
+}
+.popup-box {
+    background: #fff;
+    border-radius: 18px;
+    padding: 52px 44px;
+    text-align: center;
+    max-width: 380px;
+    width: 90%;
+    animation: popIn 0.22s ease;
+}
+@keyframes popIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+}
+.popup-label {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #bbb;
+    margin-bottom: 6px;
+}
+.popup-item-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 24px;
+}
+.popup-price-label {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #bbb;
+    margin-bottom: 4px;
+}
+.popup-price {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 32px;
+    font-family: 'Cormorant Garamond', serif;
+}
+.popup-close {
+    display: inline-block;
+    padding: 12px 36px;
+    background: #111;
+    color: #fff;
+    border: none;
+    border-radius: 40px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+}
+.popup-close:hover { background: #333; }
+
+/* ============================================================
+   SHOP PAGE — product table with picture buttons
+   ============================================================ */
+.shop-page {
+    padding: 100px 52px 64px; /* top pad clears the fixed nav */
+}
+.shop-page h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+.shop-page .shop-sub {
+    color: #888;
+    font-size: 0.88rem;
+    margin-bottom: 36px;
+}
+
+/* The main table */
+.clothes-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #eaeaea;
+}
+.clothes-table thead th {
+    background: #111;
+    color: #fff;
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+.clothes-table tbody td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #f2f2f2;
+    font-size: 0.86rem;
+    color: #222;
+    vertical-align: middle;
+}
+.clothes-table tbody tr:last-child td {
+    border-bottom: none;
+}
+.clothes-table tbody tr:hover {
+    background: #fafaf8;
+}
+/* Item thumbnail in table */
+.clothes-table .item-thumb {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+/* Picture-style Add to Cart button in table */
+.table-cart-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 16px;
+    background: #111;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+    white-space: nowrap;
+}
+.table-cart-btn:hover { background: #333; }
+.table-cart-btn svg {
+    width: 14px; height: 14px;
+    stroke: #fff; fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   FORMS — login / register
+   ============================================================ */
+.form-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f4f0;
+    padding: 90px 20px 50px;
+}
+.form-card {
+    background: #fff;
+    border-radius: 20px;
+    border: 1px solid #e5e5e5;
+    padding: 50px 46px;
+    width: 100%;
+    max-width: 460px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.06);
+}
+.form-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 4px;
+    color: #111;
+}
+.form-tagline {
+    text-align: center;
+    color: #999;
+    font-size: 0.83rem;
+    margin-bottom: 34px;
+    letter-spacing: 0.3px;
+}
+.form-group {
+    margin-bottom: 18px;
+}
+.form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 7px;
+    letter-spacing: 0.3px;
+}
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid #e2e2e2;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-family: 'DM Sans', sans-serif;
+    color: #111;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.2s;
+}
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #111;
+}
+
+/* Role toggle buttons in register form */
+.role-row {
+    display: flex;
+    gap: 10px;
+}
+.role-btn {
+    flex: 1;
+    padding: 12px;
+    border: 1.5px solid #e2e2e2;
+    border-radius: 10px;
+    background: #fff;
+    color: #666;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+}
+.role-btn.selected {
+    border-color: #111;
+    background: #111;
+    color: #fff;
+}
+
+/* Main submit button */
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    background: #111;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    margin-top: 6px;
+    transition: background 0.2s;
+    letter-spacing: 0.3px;
+}
+.btn-submit:hover { background: #333; }
+
+/* Alert boxes */
+.alert {
+    padding: 13px 16px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
+.alert-error   { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+.alert-success { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+.alert-info    { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+
+/* Sticky note styling for form errors (rubric requirement) */
+.sticky-note {
+    background: #fef9c3;
+    border: 1px solid #facc15;
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 0.85rem;
+    color: #78350f;
+    margin-bottom: 18px;
+}
+
+.form-footer {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 0.84rem;
+    color: #999;
+}
+.form-footer a {
+    color: #111;
+    font-weight: 600;
+    border-bottom: 1px solid #111;
+}
+
+/* ============================================================
+   USER PAGE (after login)
+   ============================================================ */
+.user-welcome {
+    background: #111;
+    color: #fff;
+    padding: 100px 52px 52px;
+}
+.user-welcome .uw-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 10px;
+}
+.user-welcome h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+}
+.user-body {
+    padding: 44px 52px;
+}
+.user-body p { color: #666; margin-bottom: 24px; font-size: 0.95rem; }
+.btn-browse {
+    display: inline-block;
+    padding: 13px 30px;
+    background: #111;
+    color: #fff;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+.btn-browse:hover { background: #333; }
+
+/* ============================================================
+   ADMIN PANEL
+   ============================================================ */
+.admin-wrap {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.admin-sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background: #111;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+}
+.sidebar-logo {
+    padding: 28px 26px 22px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 10px;
+}
+.sidebar-logo small {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.38);
+    margin-top: 2px;
+}
+.sidebar-nav a {
+    display: block;
+    padding: 12px 26px;
+    font-size: 0.86rem;
+    color: rgba(255,255,255,0.58);
+    border-left: 3px solid transparent;
+    transition: all 0.15s;
+}
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    color: #fff;
+    background: rgba(255,255,255,0.06);
+    border-left-color: #fff;
+}
+.sidebar-logout {
+    margin-top: auto;
+    padding: 20px 26px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+.sidebar-logout a {
+    font-size: 0.84rem;
+    color: rgba(255,255,255,0.45);
+    transition: color 0.15s;
+}
+.sidebar-logout a:hover { color: #fff; }
+
+/* Admin main area */
+.admin-main {
+    flex: 1;
+    padding: 40px 46px;
+    background: #f5f4f0;
+    overflow-y: auto;
+}
+.admin-main h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: #111;
+}
+
+/* Stat cards row */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin-bottom: 32px;
+}
+.stat-card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #eaeaea;
+    padding: 20px 22px;
+}
+.stat-card .sc-label {
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 8px;
+}
+.stat-card .sc-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #111;
+}
+
+/* Panel boxes */
+.panel {
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid #eaeaea;
+    padding: 26px 28px;
+    margin-bottom: 26px;
+}
+.panel h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* Data table inside admin */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+}
+.data-table th {
+    text-align: left;
+    padding: 10px 12px;
+    color: #aaa;
+    font-weight: 600;
+    font-size: 0.74rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-bottom: 1.5px solid #f0f0f0;
+}
+.data-table td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #f7f7f7;
+    color: #222;
+    vertical-align: middle;
+}
+.data-table tr:last-child td { border-bottom: none; }
+
+/* Status badges */
+.badge {
+    display: inline-block;
+    padding: 3px 11px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+.badge-pending  { background: #fffbeb; color: #92400e; }
+.badge-verified { background: #f0fdf4; color: #15803d; }
+.badge-buyer    { background: #eff6ff; color: #1d4ed8; }
+.badge-seller   { background: #fdf4ff; color: #7e22ce; }
+.badge-admin    { background: #f1f5f9; color: #334155; }
+
+/* Action buttons in table */
+.act-btn {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    margin-right: 4px;
+    transition: all 0.15s;
+    text-decoration: none;
+}
+.act-verify { background: #f0fdf4; color: #15803d; }
+.act-verify:hover { background: #15803d; color: #fff; }
+.act-edit   { background: #eff6ff; color: #1d4ed8; }
+.act-edit:hover { background: #1d4ed8; color: #fff; }
+.act-delete { background: #fef2f2; color: #b91c1c; }
+.act-delete:hover { background: #b91c1c; color: #fff; }
+
+/* Add user form grid */
+.add-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.add-grid .full { grid-column: 1 / -1; }
+.add-grid input,
+.add-grid select {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1.5px solid #e2e2e2;
+    border-radius: 8px;
+    font-size: 0.87rem;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+}
+.add-grid input:focus,
+.add-grid select:focus { border-color: #111; }
+.add-grid label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 5px;
+    letter-spacing: 0.3px;
+}
+.btn-add {
+    padding: 11px 26px;
+    background: #111;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+    margin-right: 8px;
+}
+.btn-add:hover { background: #333; }
+.btn-cancel {
+    padding: 11px 22px;
+    background: #f5f4f0;
+    color: #666;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+}
+.btn-cancel:hover { background: #e8e8e8; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer {
+    background: #111;
+    color: rgba(255,255,255,0.45);
+    padding: 36px 52px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 60px;
+    font-size: 0.82rem;
+}
+.footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: #fff;
+    font-weight: 700;
+}

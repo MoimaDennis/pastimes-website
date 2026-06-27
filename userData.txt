@@ -1,0 +1,5 @@
+John Doe	j.doe@pastimes.co.za	Password1	0812345678	buyer	verified
+Jane Smith	j.smith@pastimes.co.za	Password1	0823456789	buyer	verified
+Dennis Moima	d.moima@pastimes.co.za	Password1	0834567890	seller	pending
+Valencia Mazibuko	v.mazibuko@pastimes.co.za	Password1	0845678901	seller	verified
+Admin User	admin@pastimes.co.za	Password1	0856789012	admin	verified
